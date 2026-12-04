@@ -1,8 +1,9 @@
 <html>
 <head>
     <title>Edit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="editor">
     <h1>Edit Post</h1>
 
     <form method="post" action="/edit/{{ post_id }}">

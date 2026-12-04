@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <title>Profile</title>
+    </head>
+
+    <body class="dashboard profile">
+
+        <h1>{{ username }}'s Profile</h1>
+
+        <a class="create-button" href="{{ url_for('home') }}">Back to Dashboard</a>
+
+        {% for post in posts %}
+            <div class="post-card">
+
+                <h3>Post:</h3>
+                <p>{{ post.username }}</p>
+                <p>{{ post.post }}</p>
+
+                <h3>Analytics:</h3>
+                <p>Amount of likes: {{ post.likes }}</p>
+
+            </div>
+        {% endfor %}
+
+    </body>
+</html>

@@ -26,6 +26,16 @@ def index():
     else:
         return redirect(url_for("register"))
 
+@app.route('/profile/<username>')
+def profile(username):
+    user_posts = []
+
+    for post in posts:
+        if post["username"] == username:
+            user_posts.append(post)
+
+    return render_template("profile.html", posts=user_posts, username=username)
+
 @app.route("/dashboard", methods=["POST", "GET"])
 def home():
     # add all of the features available from dashboard in main.py
@@ -77,8 +87,9 @@ def register():
     return render_template("register.html")
 
 @app.route("/login", methods=["POST", "GET"])
-
 def login():
+
+
     global Login
     global Username
     global Password
@@ -165,8 +176,6 @@ def edit_post(post_id):
         post_id=post_id
     )
     
-
-
 
 @app.route("/friends", methods=["POST"])
 def friends():

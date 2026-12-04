@@ -6,10 +6,10 @@ redirect the user to the log-in screen  -->
 
 <html>
     <head>
-        <link rel="stylesheet" href = "{{ url_for('static', filename='style.css')}}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <title>Register Page</title>
     </head>
-    <body>
+    <body class="auth">
        <form method = "POST" action="{{url_for('register')}}">
             <h2>What is your username?</h2>
             <input name="username" required>
